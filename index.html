@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cali4You — Maison Botanique CBD</title>
+  <script src="https://telegram.org"></script>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -11,7 +14,7 @@
       background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.22), transparent 55%),
                   radial-gradient(circle at 10% 40%, rgba(124,58,237,0.18), transparent 45%),
                   radial-gradient(circle at 90% 75%, rgba(16,185,129,0.14), transparent 50%), #050507;
-      color: #f8fafc; font-family: 'Montserrat', sans-serif; min-height: 100vh; padding: 20px 16px 45px;
+      color: #f8fafc; font-family: 'Montserrat', sans-serif; min-height: 100vh; padding: 20px 16px 50px;
     }
     header { text-align: center; max-width: 450px; margin: 0 auto 28px; }
     .banner { width: 100%; border-radius: 22px; border: 1px solid rgba(212,175,55,0.4); margin-bottom: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
@@ -56,21 +59,22 @@
     .desc { font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; font-weight: 300; margin-bottom: 14px; }
     .cta-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 2px; color: #d4af37; margin-bottom: 8px; display: block; font-weight: 600; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .buy-link {
-      display: block; padding: 11px 8px; border-radius: 14px; text-align: center; text-decoration: none;
+    .buy-btn {
+      display: block; width: 100%; padding: 11px 8px; border-radius: 14px; text-align: center;
       background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(170,119,28,0.12));
-      border: 1px solid rgba(251,245,183,0.4); color: #ffffff; font-size: 0.82rem;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4); transition: transform 0.15s ease;
+      border: 1px solid rgba(251,245,183,0.4); color: #ffffff; font-size: 0.82rem; font-family: inherit;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4); cursor: pointer; transition: transform 0.15s ease;
     }
-    .buy-link b {
+    .buy-btn b {
       display: block; font-size: 0.92rem; margin-top: 2px;
       background: linear-gradient(90deg, #fcf6ba, #d4af37);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    .buy-link:active { transform: scale(0.96); background: rgba(212,175,55,0.35); }
+    .buy-btn:active { transform: scale(0.96); background: rgba(212,175,55,0.35); }
     footer { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 30px; line-height: 1.5; }
   </style>
 </head>
+
   <body>
 
   <header>
@@ -80,86 +84,112 @@
     <p class="sub">L’excellence des extractions et fleurs CBD d’exception</p>
   </header>
 
-  <main class="catalog">
-
-    <!-- PRODUIT 1 : STATIC CBD -->
-    <article class="card">
-      <div class="vitrine">
-        <span class="pill">✦ Cuvée Royale</span>
-        <span class="cbd-tag">CBD Pur • THC &lt; 0,3%</span>
-        <img src="static.jpg" alt="Static CBD" onerror="this.style.display='none'">
-        <div class="medallion">
-          <div class="ring">𓇳</div>
-          <div class="m-txt">STATIC CBD RESERVE</div>
-        </div>
-      </div>
-      <h2>Static CBD</h2>
-      <p class="desc">Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.</p>
-      <span class="cta-label">Cliquez sur un format pour réserver</span>
-      
-              <div class="grid">
-        <a class="buy-link" href="tg://resolve?domain=Cali4You69&text=Bonjour%20Cali4You%2C%20je%20souhaite%20reserver%20Static%20CBD%2010%20g%20(60%20EUR)">10 g<b>60 €</b></a>
-        <a class="buy-link" href="tg://resolve?domain=Cali4You69&text=Bonjour%20Cali4You%2C%20je%20souhaite%20reserver%20Static%20CBD%2050%20g%20(250%20EUR)">50 g<b>250 €</b></a>
-        <a class="buy-link" href="tg://resolve?domain=Cali4You69&text=Bonjour%20Cali4You%2C%20je%20souhaite%20reserver%20Static%20CBD%20100%20g%20(450%20EUR)">100 g<b>450 €</b></a>
-        <a class="buy-link" href="tg://resolve?domain=Cali4You69&text=Bonjour%20Cali4You%2C%20je%20souhaite%20reserver%20Static%20CBD%201%20kg%20(3800%20EUR)">1 kg<b>3 800 €</b></a>
-      </div>
-
-      </div>
-    </article>
-
-        <!-- PRODUIT 2 : FROZEN CBD -->
-    <article class="card">
-      <div class="vitrine">
-        <span class="pill">✦ Édition Glacée</span>
-        <span class="cbd-tag">Cryo-CBD • THC &lt; 0,3%</span>
-        <img src="frozen.jpg" alt="Frozen CBD" onerror="this.style.display='none'">
-        <div class="medallion">
-          <div class="ring">❖</div>
-          <div class="m-txt">FROZEN CBD GOLD</div>
-        </div>
-      </div>
-      <h2>Frozen CBD</h2>
-      <p class="desc">Extraction CBD obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.</p>
-      <span class="cta-label">Cliquez sur un format pour réserver</span>
-      <div class="grid">
-        <a class="buy-link" href="https://t.me">10 g<b>70 €</b></a>
-        <a class="buy-link" href="https://t.me">50 g<b>290 €</b></a>
-        <a class="buy-link" href="https://t.me">100 g<b>520 €</b></a>
-        <a class="buy-link" href="https://t.me">1 kg<b>4 200 €</b></a>
-      </div>
-    </article>
-
-    <!-- PRODUIT 3 : CALI CBD -->
-    <article class="card">
-      <div class="vitrine">
-        <span class="pill">✦ Grand Cru Indoor</span>
-        <span class="cbd-tag">Fleur CBD • THC &lt; 0,3%</span>
-        <img src="cali.jpg" alt="Cali CBD" onerror="this.style.display='none'">
-        <div class="medallion">
-          <div class="ring">♛</div>
-          <div class="m-txt">CALI CBD PRESTIGE</div>
-        </div>
-      </div>
-      <h2>Cali CBD</h2>
-      <p class="desc">Fleurs de chanvre CBD denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.</p>
-      <span class="cta-label">Cliquez sur un format pour réserver</span>
-      <div class="grid">
-        <a class="buy-link"  
-          href="https://t.me"">10 g<b>55 €</b></a>
-        <a class="buy-link" href="https://t.me">50 g<b>220 €</b></a>
-        <a class="buy-link" href="https://t.me">100 g<b>400 €</b></a>
-        <a class="buy-link" href="https://t.me">1 kg<b>3 200 €</b></a>
-      </div>
-    </article>
-
-  </main>
+  <main class="catalog" id="catalog"></main>
 
   <footer>
     Cali4You • Sélection botanique de chanvre CBD conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
   </footer>
 
+  <script>
+    // ==========================================
+    // CONFIGURATION FACILE (Modifiez ici)
+    // ==========================================
+    const MON_PSEUDO = "Cali4You69";
+
+    const CATALOGUE = [
+      {
+        nom: "Static CBD",
+        badge: "✦ Cuvée Royale",
+        image: "static.jpg",
+        icone: "𓇳",
+        etiquette: "STATIC CBD RESERVE",
+        description: "Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
+        formats: [
+          { poids: "10 g", prix: "60 €" },
+          { poids: "50 g", prix: "250 €" },
+          { poids: "100 g", prix: "450 €" },
+          { poids: "1 kg", prix: "3 800 €" }
+        ]
+      },
+      {
+        nom: "Frozen CBD",
+        badge: "✦ Édition Glacée",
+        image: "frozen.jpg",
+        icone: "❖",
+        etiquette: "FROZEN CBD GOLD",
+        description: "Extraction CBD obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
+        formats: [
+          { poids: "10 g", prix: "70 €" },
+          { poids: "50 g", prix: "290 €" },
+          { poids: "100 g", prix: "520 €" },
+          { poids: "1 kg", prix: "4 200 €" }
+        ]
+      },
+      {
+        nom: "Cali CBD",
+        badge: "✦ Grand Cru Indoor",
+        image: "cali.jpg",
+        icone: "♛",
+        etiquette: "CALI CBD PRESTIGE",
+        description: "Fleurs de chanvre CBD denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
+        formats: [
+          { poids: "10 g", prix: "55 €" },
+          { poids: "50 g", prix: "220 €" },
+          { poids: "100 g", prix: "400 €" },
+          { poids: "1 kg", prix: "3 200 €" }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // MOTEUR TELEGRAM NATIF (Ne pas toucher)
+    // ==========================================
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+
+    function commander(produit, poids, prix) {
+      const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + produit + "\n• Quantité : " + poids + "\n• Tarif : " + prix;
+      const url = "https://t.me" + MON_PSEUDO + "?text=" + encodeURIComponent(texte);
+
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    const conteneur = document.getElementById("catalog");
+
+    CATALOGUE.forEach(item => {
+      const carte = document.createElement("article");
+      carte.className = "card";
+
+      let boutonsHtml = "";
+      item.formats.forEach(f => {
+        boutonsHtml += `<button type="button" class="buy-btn" onclick="commander('${item.nom}', '${f.poids}', '${f.prix}')">${f.poids}<b>${f.prix}</b></button>`;
+      });
+
+      carte.innerHTML = `
+        <div class="vitrine">
+          <span class="pill">${item.badge}</span>
+          <span class="cbd-tag">CBD • THC &lt; 0,3%</span>
+          <img src="${item.image}" alt="${item.nom}" onerror="this.style.display='none'">
+          <div class="medallion">
+            <div class="ring">${item.icone}</div>
+            <div class="m-txt">${item.etiquette}</div>
+          </div>
+        </div>
+        <h2>${item.nom}</h2>
+        <p class="desc">${item.description}</p>
+        <span class="cta-label">Cliquez sur un format pour réserver</span>
+        <div class="grid">${boutonsHtml}</div>
+      `;
+
+      conteneur.appendChild(carte);
+    });
+  </script>
 </body>
 </html>
-
-
 
