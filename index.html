@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
-
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html { scroll-behavior: smooth; }
@@ -60,7 +59,7 @@
     }
     #burger-toggle:checked ~ .drawer { right: 0; }
 
-        .drawer-title {
+    .drawer-title {
       font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; color: #d4af37;
       letter-spacing: 2px; margin-bottom: 14px; padding-bottom: 10px;
       border-bottom: 1px solid rgba(251, 245, 183, 0.15);
@@ -94,18 +93,12 @@
 
     header { text-align: center; max-width: 450px; margin: 0 auto 26px; }
     .banner { width: 100%; border-radius: 22px; border: 1px solid rgba(212,175,55,0.4); margin-bottom: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
-    .eyebrow { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom:                                                       
-               .h1 {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      font-size: 2.15rem; font-weight: 400; letter-spacing: 1px;
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-    }
-    .gold-text {
+    .eyebrow { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom: 4px; }
+    h1 {
+      font-family: 'Cinzel Decorative', serif; font-size: 2rem; letter-spacing: 2px;
       background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      padding: 4px 2px;
     }
-
     .sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #cbd5e1; margin-top: 6px; }
 
     .page-view { display: none; max-width: 450px; margin: 0 auto; animation: fadeIn 0.25s ease; }
@@ -189,7 +182,8 @@
   </style>
 </head>
 
-  <body>
+
+<body>
 
   <!-- MENU BURGER -->
   <input type="checkbox" id="burger-toggle">
@@ -203,8 +197,7 @@
 
   <aside class="drawer">
     <div>
-      <div class="drawer-title">🇺🇸 <span class="gold-text">𝒞𝒶𝓁𝒾𝟦𝒴𝑜𝓊</span> 🇲🇦</div>
-
+      <div class="drawer-title">Cali4You</div>
 
       <div class="drawer-section-label">Navigation</div>
       <nav class="drawer-nav">
@@ -321,7 +314,7 @@
     <div class="catalog" id="collection-list"></div>
   </section>
 
-      <footer>
+  <footer>
     Cali4You • Sélection botanique et extraction conforme aux normes européennes (THC). Réservé aux majeurs.
   </footer>
 
@@ -429,7 +422,8 @@
         ]
       },
 
-            cali: {
+
+      cali: {
         titre: "Cali Prestige Indoor",
         produits: [
           {
@@ -634,7 +628,4 @@
   </script>
 </body>
 </html>
-
-
-    
 
