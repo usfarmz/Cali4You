@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cali4You — Maison Botanique et extraction </title>
+  <title>Cali4You — Maison Botanique et extraction</title>
   <script src="https://telegram.org"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -15,8 +15,76 @@
                   radial-gradient(circle at 10% 40%, rgba(124,58,237,0.18), transparent 45%),
                   radial-gradient(circle at 90% 75%, rgba(16,185,129,0.14), transparent 50%), #050507;
       color: #f8fafc; font-family: 'Montserrat', sans-serif; min-height: 100vh; padding: 20px 16px 50px;
+      overflow-x: hidden;
     }
-    header { text-align: center; max-width: 450px; margin: 0 auto 28px; }
+
+    /* BOUTON MENU BURGER */
+    .burger-btn {
+      position: fixed; top: 18px; right: 18px; z-index: 1001;
+      width: 44px; height: 44px; border-radius: 14px;
+      background: rgba(10, 10, 14, 0.85);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+      cursor: pointer; box-shadow: 0 8px 25px rgba(0,0,0,0.7);
+      transition: transform 0.2s ease;
+    }
+    .burger-btn:active { transform: scale(0.94); }
+    .burger-btn span {
+      display: block; width: 20px; height: 1.5px; background: #fbf5b7;
+      transition: all 0.3s ease; border-radius: 2px;
+    }
+    .burger-btn.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .burger-btn.open span:nth-child(2) { opacity: 0; }
+    .burger-btn.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* OVERLAY & TIROIR MENU BURGER */
+    .drawer-overlay {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+      z-index: 999; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .drawer-overlay.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; right: -290px; width: 280px; height: 100vh;
+      background: linear-gradient(165deg, rgba(18, 18, 24, 0.96), rgba(5, 5, 7, 0.98));
+      border-left: 1px solid rgba(212, 175, 55, 0.35);
+      z-index: 1000; padding: 75px 22px 30px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -15px 0 40px rgba(0,0,0,0.85);
+    }
+    .drawer.open { right: 0; }
+    .drawer-title {
+      font-family: 'Cinzel Decorative', serif; font-size: 1.1rem; color: #d4af37;
+      letter-spacing: 2px; margin-bottom: 20px; padding-bottom: 10px;
+      border-bottom: 1px solid rgba(251, 245, 183, 0.15);
+    }
+    .drawer-nav { display: flex; flex-direction: column; gap: 10px; }
+    .drawer-link {
+      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(251, 245, 183, 0.15);
+      color: #f8fafc; padding: 13px 15px; border-radius: 14px;
+      font-size: 0.85rem; font-family: 'Montserrat', sans-serif; text-align: left;
+      cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: space-between;
+    }
+    .drawer-link:active, .drawer-link.active {
+      background: linear-gradient(135deg, rgba(212,175,55,0.25), rgba(170,119,28,0.12));
+      border-color: rgba(251, 245, 183, 0.5); color: #fbf5b7;
+    }
+    .drawer-footer {
+      border-top: 1px solid rgba(251, 245, 183, 0.15); padding-top: 16px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .drawer-contact {
+      width: 100%; padding: 13px; border-radius: 14px; text-align: center;
+      background: linear-gradient(135deg, rgba(212,175,55,0.3), rgba(170,119,28,0.18));
+      border: 1px solid rgba(251,245,183,0.5); color: #fbf5b7;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer; font-family: inherit;
+    }
+
+    /* HEADER & CATALOGUE */
+    header { text-align: center; max-width: 450px; margin: 0 auto 28px; position: relative; }
     .banner { width: 100%; border-radius: 22px; border: 1px solid rgba(212,175,55,0.4); margin-bottom: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
     .eyebrow { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom: 4px; }
     h1 {
@@ -58,24 +126,76 @@
     h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: #fbf5b7; margin-bottom: 6px; }
     .desc { font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; font-weight: 300; margin-bottom: 14px; }
     .cta-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 2px; color: #d4af37; margin-bottom: 8px; display: block; font-weight: 600; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .buy-btn {
-      display: block; width: 100%; padding: 11px 8px; border-radius: 14px; text-align: center;
-      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(170,119,28,0.12));
-      border: 1px solid rgba(251,245,183,0.4); color: #ffffff; font-size: 0.82rem; font-family: inherit;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.4); cursor: pointer; transition: transform 0.15s ease;
+
+    /* SÉLECTEUR DE QUANTITÉ & BOUTON DE RÉSERVATION */
+    .order-box { display: flex; flex-direction: column; gap: 10px; }
+    .select-wrap { position: relative; width: 100%; }
+    .qty-select {
+      width: 100%; appearance: none; -webkit-appearance: none;
+      padding: 13px 40px 13px 14px; border-radius: 14px;
+      background: rgba(12, 12, 16, 0.85);
+      border: 1px solid rgba(251, 245, 183, 0.4);
+      color: #fbf5b7; font-size: 0.88rem; font-weight: 600; font-family: inherit;
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+      outline: none;
     }
-    .buy-btn b {
-      display: block; font-size: 0.92rem; margin-top: 2px;
+    .qty-select option { background: #0b0b0f; color: #f8fafc; font-weight: 500; }
+    .select-arrow {
+      position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+      color: #d4af37; font-size: 0.75rem; pointer-events: none;
+    }
+    .reserve-btn {
+      display: block; width: 100%; padding: 13px 12px; border-radius: 14px; text-align: center;
+      background: linear-gradient(135deg, rgba(212,175,55,0.28), rgba(170,119,28,0.16));
+      border: 1px solid rgba(251,245,183,0.55); color: #ffffff; font-size: 0.86rem;
+      font-weight: 600; font-family: inherit; letter-spacing: 0.5px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45); cursor: pointer; transition: transform 0.15s ease;
+    }
+    .reserve-btn span {
       background: linear-gradient(90deg, #fcf6ba, #d4af37);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      font-weight: 700;
     }
-    .buy-btn:active { transform: scale(0.96); background: rgba(212,175,55,0.35); }
+    .reserve-btn:active { transform: scale(0.97); background: rgba(212,175,55,0.4); }
+
     footer { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 30px; line-height: 1.5; }
   </style>
 </head>
+<body>
 
-  <body>
+  <!-- BOUTON BURGER -->
+  <button type="button" class="burger-btn" id="burgerBtn" aria-label="Menu">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- FOND SOMBRE MENU -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+
+  <!-- TIROIR MENU BURGER -->
+  <aside class="drawer" id="drawer">
+    <div>
+      <div class="drawer-title">Cali4You</div>
+      <nav class="drawer-nav">
+        <button type="button" class="drawer-link active" onclick="filtrer('all', this)">
+          <span>Toutes les sélections</span><span>✦</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="filtrer('resine', this)">
+          <span>Extractions & Résines</span><span>𓇳</span>
+        </button>
+        <button type="button" class="drawer-link" onclick="filtrer('fleur', this)">
+          <span>Fleurs d'Exception</span><span>♛</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="drawer-contact" onclick="contacterDirect()">
+        Contact & Commandes Spéciales
+      </button>
+    </div>
+  </aside>
 
   <header>
     <img src="logo.png" alt="Cali4You" class="banner" onerror="this.style.display='none'">
@@ -99,60 +219,95 @@
     const CATALOGUE = [
       {
         nom: "Static",
+        categorie: "resine",
         badge: "✦ Cuvée Royale",
         image: "static.jpg",
         icone: "𓇳",
         etiquette: "STATIC RESERVE",
         description: "Résine à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
         formats: [
+          { poids: "1 g", prix: "10 €" },
+          { poids: "5 g", prix: "35 €" },
           { poids: "10 g", prix: "60 €" },
+          { poids: "25 g", prix: "140 €" },
           { poids: "50 g", prix: "250 €" },
           { poids: "100 g", prix: "450 €" },
-          { poids: "1 kg", prix: "3 800 €" }
+          { poids: "250 g", prix: "1 050 €" },
+          { poids: "500 g", prix: "2 000 €" },
+          { poids: "1 kg", prix: "3 800 €" },
+          { poids: "2 kg", prix: "7 400 €" },
+          { poids: "5 kg", prix: "18 000 €" }
         ]
       },
       {
         nom: "Frozen",
+        categorie: "resine",
         badge: "✦ Édition Glacée",
         image: "frozen.jpg",
         icone: "❖",
         etiquette: "FROZEN GOLD",
         description: "Extraction obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
         formats: [
+          { poids: "1 g", prix: "12 €" },
+          { poids: "5 g", prix: "40 €" },
           { poids: "10 g", prix: "70 €" },
+          { poids: "25 g", prix: "160 €" },
           { poids: "50 g", prix: "290 €" },
           { poids: "100 g", prix: "520 €" },
-          { poids: "1 kg", prix: "4 200 €" }
+          { poids: "250 g", prix: "1 200 €" },
+          { poids: "500 g", prix: "2 250 €" },
+          { poids: "1 kg", prix: "4 200 €" },
+          { poids: "2 kg", prix: "8 100 €" },
+          { poids: "5 kg", prix: "19 500 €" }
         ]
       },
       {
         nom: "Cali",
+        categorie: "fleur",
         badge: "✦ Grand Cru Indoor",
         image: "cali.jpg",
         icone: "♛",
         etiquette: "CALI PRESTIGE",
         description: "Fleurs denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
         formats: [
+          { poids: "1 g", prix: "9 €" },
+          { poids: "5 g", prix: "32 €" },
           { poids: "10 g", prix: "55 €" },
+          { poids: "25 g", prix: "125 €" },
           { poids: "50 g", prix: "220 €" },
           { poids: "100 g", prix: "400 €" },
-          { poids: "1 kg", prix: "3 200 €" }
+          { poids: "250 g", prix: "920 €" },
+          { poids: "500 g", prix: "1 750 €" },
+          { poids: "1 kg", prix: "3 200 €" },
+          { poids: "2 kg", prix: "6 200 €" },
+          { poids: "5 kg", prix: "15 000 €" }
         ]
       }
     ];
 
     // ==========================================
-    // MOTEUR TELEGRAM NATIF (Ne pas toucher)
+    // MOTEUR TELEGRAM NATIF & NAVIGATION
     // ==========================================
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.ready();
       window.Telegram.WebApp.expand();
     }
 
-    function commander(produit, poids, prix) {
-      const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + produit + "\n• Quantité : " + poids + "\n• Tarif : " + prix;
-      const url = "https://t.me/" + "Cali4You69"+ "?text=" + encodeURIComponent(texte);
+    const burgerBtn = document.getElementById("burgerBtn");
+    const drawer = document.getElementById("drawer");
+    const drawerOverlay = document.getElementById("drawerOverlay");
 
+    function toggleMenu() {
+      burgerBtn.classList.toggle("open");
+      drawer.classList.toggle("open");
+      drawerOverlay.classList.toggle("open");
+    }
+
+    burgerBtn.addEventListener("click", toggleMenu);
+    drawerOverlay.addEventListener("click", toggleMenu);
+
+    function ouvrirTelegram(texte) {
+      const url = "https://t.me" + MON_PSEUDO + "?text=" + encodeURIComponent(texte);
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
         window.Telegram.WebApp.openTelegramLink(url);
       } else {
@@ -160,36 +315,85 @@
       }
     }
 
+    function contacterDirect() {
+      toggleMenu();
+      ouvrirTelegram("Bonjour Cali4You,\nJe souhaite obtenir des renseignements ou passer une commande sur mesure.");
+    }
+
+    function commanderSelection(index) {
+      const item = CATALOGUE[index];
+      const select = document.getElementById("select-" + index);
+      const formatChoisi = item.formats[select.value];
+      const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + item.nom + "\n• Quantité : " + formatChoisi.poids + "\n• Tarif : " + formatChoisi.prix;
+      ouvrirTelegram(texte);
+    }
+
+    function majBouton(index) {
+      const item = CATALOGUE[index];
+      const select = document.getElementById("select-" + index);
+      const btnSpan = document.getElementById("btn-price-" + index);
+      const formatChoisi = item.formats[select.value];
+      btnSpan.textContent = formatChoisi.poids + " — " + formatChoisi.prix;
+    }
+
+    function filtrer(cat, btnElement) {
+      document.querySelectorAll(".drawer-link").forEach(el => el.classList.remove("active"));
+      if (btnElement) btnElement.classList.add("active");
+      afficherCatalogue(cat);
+      toggleMenu();
+    }
+
     const conteneur = document.getElementById("catalog");
 
-    CATALOGUE.forEach(item => {
-      const carte = document.createElement("article");
-      carte.className = "card";
+    function afficherCatalogue(filtre = "all") {
+      conteneur.innerHTML = "";
 
-      let boutonsHtml = "";
-      item.formats.forEach(f => {
-        boutonsHtml += `<button type="button" class="buy-btn" onclick="commander('${item.nom}', '${f.poids}', '${f.prix}')">${f.poids}<b>${f.prix}</b></button>`;
-      });
+      CATALOGUE.forEach((item, index) => {
+        if (filtre !== "all" && item.categorie !== filtre) return;
 
-      carte.innerHTML = `
-        <div class="vitrine">
-          <span class="pill">${item.badge}</span>
-          <span class="cbd-tag">•THC</span>
-          <img src="${item.image}" alt="${item.nom}" onerror="this.style.display='none'">
-          <div class="medallion">
-            <div class="ring">${item.icone}</div>
-            <div class="m-txt">${item.etiquette}</div>
+        const carte = document.createElement("article");
+        carte.className = "card";
+
+        let optionsHtml = "";
+        item.formats.forEach((f, fIndex) => {
+          optionsHtml += `<option value="${fIndex}">${f.poids} — ${f.prix}</option>`;
+        });
+
+        const premierFormat = item.formats[0];
+
+        carte.innerHTML = `
+          <div class="vitrine">
+            <span class="pill">${item.badge}</span>
+            <span class="cbd-tag">•THC</span>
+            <img src="${item.image}" alt="${item.nom}" onerror="this.style.display='none'">
+            <div class="medallion">
+              <div class="ring">${item.icone}</div>
+              <div class="m-txt">${item.etiquette}</div>
+            </div>
           </div>
-        </div>
-        <h2>${item.nom}</h2>
-        <p class="desc">${item.description}</p>
-        <span class="cta-label">Cliquez sur un format pour réserver</span>
-        <div class="grid">${boutonsHtml}</div>
-      `;
+          <h2>${item.nom}</h2>
+          <p class="desc">${item.description}</p>
+          <span class="cta-label">Choisissez votre quantité</span>
+          <div class="order-box">
+            <div class="select-wrap">
+              <select class="qty-select" id="select-${index}" onchange="majBouton(${index})">
+                ${optionsHtml}
+              </select>
+              <span class="select-arrow">▼</span>
+            </div>
+            <button type="button" class="reserve-btn" onclick="commanderSelection(${index})">
+              Réserver : <span id="btn-price-${index}">${premierFormat.poids} — ${premierFormat.prix}</span>
+            </button>
+          </div>
+        `;
 
-      conteneur.appendChild(carte);
-    });
+        conteneur.appendChild(carte);
+      });
+    }
+
+    afficherCatalogue();
   </script>
 </body>
 </html>
 
+  
