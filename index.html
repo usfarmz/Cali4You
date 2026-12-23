@@ -1,12 +1,12 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cali4You — Collection CBD Prestige</title>
- <script src="https://telegram.org"></script>
-<<link href="https://googleapis.com" rel="stylesheet">
-
+  <script src="https://telegram.org"></script>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-dark: #09090b;
@@ -30,10 +30,7 @@
       padding: 18px 16px 40px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+    header { text-align: center; margin-bottom: 24px; }
 
     .banner {
       width: 100%;
@@ -46,29 +43,23 @@
 
     h1 {
       font-family: 'Cinzel', serif;
-      font-size: 1.7rem;
+      font-size: 1.75rem;
       background: linear-gradient(135deg, var(--gold-light), var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       letter-spacing: 2px;
     }
 
-    .subtitle {
-      font-size: 0.8rem;
-      color: #a1a1aa;
-      margin-top: 4px;
-      letter-spacing: 0.5px;
-    }
+    .subtitle { font-size: 0.8rem; color: #a1a1aa; margin-top: 4px; }
 
     .catalog {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 20px;
       max-width: 480px;
       margin: 0 auto;
     }
 
-    /* Carte Effet Vitre Transparente */
     .glass-card {
       background: var(--glass-bg);
       backdrop-filter: blur(16px);
@@ -79,14 +70,12 @@
       box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
     }
 
-    /* Cadre Image Vitre Arrondie */
     .image-glass-box {
       width: 100%;
-      height: 190px;
+      height: 185px;
       border-radius: 18px;
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(12px);
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -95,37 +84,26 @@
       margin-bottom: 14px;
     }
 
-    .image-glass-box img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+    .image-glass-box img { width: 100%; height: 100%; object-fit: cover; }
 
     .badge {
       position: absolute;
       top: 10px;
       right: 10px;
-      background: rgba(9, 9, 11, 0.75);
+      background: rgba(9, 9, 11, 0.78);
       border: 1px solid var(--gold);
       color: var(--gold-light);
       font-size: 0.7rem;
       font-weight: 600;
       padding: 4px 10px;
       border-radius: 999px;
-      backdrop-filter: blur(8px);
-    }
-
-    .product-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
     }
 
     .product-title {
       font-family: 'Cinzel', serif;
       font-size: 1.2rem;
       color: var(--gold-light);
+      margin-bottom: 6px;
     }
 
     .product-desc {
@@ -135,7 +113,6 @@
       line-height: 1.4;
     }
 
-    /* Sélecteur de poids g / kg */
     .weights {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -151,24 +128,24 @@
       color: #e4e4e7;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: all 0.2s ease;
       text-align: center;
     }
 
     .weight-btn span {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--gold);
       margin-top: 2px;
     }
 
     .weight-btn.active {
-      background: rgba(212, 175, 55, 0.18);
+      background: rgba(212, 175, 55, 0.2);
       border-color: var(--gold);
       box-shadow: 0 0 12px rgba(212, 175, 55, 0.25);
     }
 
     .order-btn {
+      display: block;
       width: 100%;
       padding: 13px;
       border: none;
@@ -177,12 +154,10 @@
       color: #09090b;
       font-weight: 700;
       font-size: 0.92rem;
+      text-align: center;
+      text-decoration: none;
       cursor: pointer;
-      letter-spacing: 0.5px;
-      transition: transform 0.15s ease;
     }
-
-    .order-btn:active { transform: scale(0.98); }
 
     footer {
       text-align: center;
@@ -195,112 +170,95 @@
 <body>
 
   <header>
-    <!-- Remplacez logo.png par le nom de votre image bannière sur GitHub -->
     <img src="logo.png" alt="Cali4You" class="banner" onerror="this.style.display='none'">
     <h1>𝓒𝓪𝓵𝓲𝟒𝓨𝓸𝓾</h1>
-    <p class="subtitle">Sélection Botanique  • THC  • Qualité Certifiée</p>
+    <p class="subtitle">Sélection Botanique  • THC • Qualité Certifiée</p>
   </header>
 
-  <main class="catalog" id="catalog"></main>
+  <main class="catalog">
+
+    <!-- PRODUIT 1 : STATIC -->
+    <div class="glass-card" data-product="Static ">
+      <div class="image-glass-box">
+        <span class="badge">Extraction Pure • CBD</span>
+        <img src="static.jpg" alt="Static" onerror="this.style.display='none'">
+      </div>
+      <h2 class="product-title">Static </h2>
+      <p class="product-desc">Résine tamisée à sec à froid, texture sableuse dorée et profil terpénique intense.</p>
+      <div class="weights">
+        <button type="button" class="weight-btn active" onclick="selectTier(this, '10 g', '60')">10 g<span>60 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '50 g', '250')">50 g<span>250 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '100 g', '450')">100 g<span>450 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '1 kg', '3800')">1 kg<span>3800 €</span></button>
+      </div>
+      <a class="order-btn" href="https://t.me" target="_blank">Commander 10 g — 60 €</a>
+    </div>
+
+    <!-- PRODUIT 2 : FROZEN  -->
+    <div class="glass-card" data-product="Frozen ">
+      <div class="image-glass-box">
+        <span class="badge">Cryo-Extraction • CBD</span>
+        <img src="frozen.jpg" alt="Frozen" onerror="this.style.display='none'">
+      </div>
+      <h2 class="product-title">Frozen </h2>
+      <p class="product-desc">Extraction fraîchement congelée préservant l'intégralité des arômes naturels.</p>
+      <div class="weights">
+        <button type="button" class="weight-btn active" onclick="selectTier(this, '10 g', '70')">10 g<span>70 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '50 g', '290')">50 g<span>290 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '100 g', '520')">100 g<span>520 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '1 kg', '4200')">1 kg<span>4200 €</span></button>
+      </div>
+      <a class="order-btn" href="https://t.me" target="_blank">Commander 10 g — 70 €</a>
+    </div>
+
+    <!-- PRODUIT 3 : CALI -->
+    <div class="glass-card" data-product="Cali">
+      <div class="image-glass-box">
+        <span class="badge">Fleurs Indoor • </span>
+        <img src="cali.jpg" alt="Cali" onerror="this.style.display='none'">
+      </div>
+      <h2 class="product-title">Cali </h2>
+      <p class="product-desc">Fleurs de chanvre cultivées en intérieur, têtes denses et manucure haute précision.</p>
+      <div class="weights">
+        <button type="button" class="weight-btn active" onclick="selectTier(this, '10 g', '55')">10 g<span>55 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '50 g', '220')">50 g<span>220 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '100 g', '400')">100 g<span>400 €</span></button>
+        <button type="button" class="weight-btn" onclick="selectTier(this, '1 kg', '3200')">1 kg<span>3200 €</span></button>
+      </div>
+      <a class="order-btn" href="https://t.me" target="_blank">Commander 10 g — 55 €</a>
+    </div>
+
+  </main>
 
   <footer>
-    Produits conformes à la législation européenne allemande. Réservé aux majeurs.
+    Produits conformes à la législation européenne (THC &lt; 0,3 %). Réservé aux majeurs.
   </footer>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-
     // REMPLACEZ PAR VOTRE PSEUDO TELEGRAM (sans le @)
-    const TELEGRAM_USERNAME = "Cali4You69";
+    const PSEUDO = "Cali4You69";
 
-    const products = [
-      {
-        name: "Static ",
-        badge: "Extraction Pure • CBD",
-        desc: "Résine  tamisée 🧤, texture sableuse dorée et profil terpénique intense.",
-        image: "static.jpg", // Ajoutez ce fichier sur GitHub
-        tiers: [
-          { label: "10 g", price: 60 },
-          { label: "50 g", price: 250 },
-          { label: "100 g", price: 450 },
-          { label: "1 kg", price: 3800 }
-        ]
-      },
-      {
-        name: "Frozen ",
-        badge: "Cryo-Extraction • ,
-        desc: "Extraction  fraîchement congelée préservant l'intégralité des arômes naturels.",
-        image: "frozen.jpg", // Ajoutez ce fichier sur GitHub
-        tiers: [
-          { label: "10 g", price: 70 },
-          { label: "50 g", price: 290 },
-          { label: "100 g", price: 520 },
-          { label: "1 kg", price: 4200 }
-        ]
-      },
-      {
-        name: "Cali ",
-        badge: "Fleurs Indoor • ,
-        desc: "Fleurs de chanvre cultivées en intérieur, têtes denses et manucure haute précision.",
-        image: "cali.jpg", // Ajoutez ce fichier sur GitHub
-        tiers: [
-          { label: "10 g", price: 55 },
-          { label: "50 g", price: 220 },
-          { label: "100 g", price: 400 },
-          { label: "1 kg", price: 3200 }
-        ]
-      }
-    ];
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.expand();
+    }
 
-    const catalogEl = document.getElementById("catalog");
+    function updateLink(card, qty, price) {
+      const product = card.getAttribute("data-product");
+      const btn = card.querySelector(".order-btn");
+      btn.textContent = "Commander " + qty + " — " + price + " €";
+      const text = "Bonjour Cali4You, je souhaite commander : " + product + " (" + qty + " à " + price + " €)";
+      btn.href = "https://t.me" + PSEUDO + "?text=" + encodeURIComponent(text);
+    }
 
-    products.forEach((product, pIndex) => {
-      let selectedTier = product.tiers[0];
+    function selectTier(btn, qty, price) {
+      const card = btn.closest(".glass-card");
+      card.querySelectorAll(".weight-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      updateLink(card, qty, price);
+    }
 
-      const card = document.createElement("div");
-      card.className = "glass-card";
-
-      card.innerHTML = `
-        <div class="image-glass-box">
-          <span class="badge">${product.badge}</span>
-          <img src="${product.image}" alt="${product.name}" onerror="this.src='https://placehold.co{encodeURIComponent(product.name)}'">
-        </div>
-        <div class="product-header">
-          <h2 class="product-title">${product.name}</h2>
-        </div>
-        <p class="product-desc">${product.desc}</p>
-        <div class="weights" id="weights-${pIndex}"></div>
-        <button class="order-btn" id="btn-${pIndex}">
-          Commander ${selectedTier.label} — ${selectedTier.price} €
-        </button>
-      `;
-
-      catalogEl.appendChild(card);
-
-      const weightsContainer = document.getElementById(`weights-${pIndex}`);
-      const orderBtn = document.getElementById(`btn-${pIndex}`);
-
-      product.tiers.forEach((tier, tIndex) => {
-        const btn = document.createElement("button");
-        btn.className = `weight-btn ${tIndex === 0 ? "active" : ""}`;
-        btn.innerHTML = `${tier.label}<span>${tier.price} €</span>`;
-
-        btn.onclick = () => {
-          weightsContainer.querySelectorAll(".weight-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          selectedTier = tier;
-          orderBtn.textContent = `Commander ${tier.label} — ${tier.price} €`;
-        };
-
-        weightsContainer.appendChild(btn);
-      });
-
-      orderBtn.onclick = () => {
-        const msg = `Bonjour Cali4You, je souhaite commander :\n• Produit : ${product.name}\n• Quantité : ${selectedTier.label}\n• Total : ${selectedTier.price} €`;
-        const url = `https://t.me{TELEGRAM_USERNAME}?text=${encodeURIComponent(msg)}`;
-        tg.openTelegramLink(url);
-      };
+    document.querySelectorAll(".glass-card").forEach(card => {
+      updateLink(card, "10 g", card.querySelector(".weight-btn.active span").textContent.replace(" €", ""));
     });
   </script>
 </body>
