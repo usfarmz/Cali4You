@@ -314,63 +314,110 @@
     <div class="catalog" id="collection-list"></div>
   </section>
 
-            prod.formats.forEach(function(f) {
-          optionsHtml += '<option value="' + f.poids + ' — ' + f.prix + '">' + f.poids + ' — ' + f.prix + '</option>';
-        });
+             <footer>
+    Cali4You • Sélection botanique et extraction conforme aux normes européennes (THC). Réservé aux majeurs.
+  </footer>
 
-        const card = document.createElement("article");
-        card.className = "card";
-        card.innerHTML =
-          '<div class="vitrine">' +
-            '<span class="pill">' + prod.badge + '</span>' +
-            '<span class="cbd-tag">•THC</span>' +
-            '<img src="' + prod.image + '" alt="' + prod.nom + '" onerror="this.style.display=\'none\'">' +
-            '<div class="medallion">' +
-              '<div class="ring">' + prod.icone + '</div>' +
-              '<div class="m-txt">' + prod.etiquette + '</div>' +
-            '</div>' +
-          '</div>' +
-          '<h2>' + prod.nom + '</h2>' +
-          '<p class="desc">' + prod.description + '</p>' +
-          '<span class="cta-label">Choisissez votre quantité</span>' +
-          '<div class="select-wrap">' +
-            '<select class="qty-select" id="' + selectId + '">' + optionsHtml + '</select>' +
-            '<span class="select-arrow">▼</span>' +
-          '</div>' +
-          '<button type="button" class="buy-btn" onclick="commander(\'' + prod.nom + '\', \'' + selectId + '\')">Réserver sur Telegram</button>';
+  <script>
+    const MON_PSEUDO = "Cali4You69";
 
-        list.appendChild(card);
-      });
-
-      pageHome.classList.remove("active");
-      pageCol.classList.add("active");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
     }
 
-    function ouvrirLienTelegram(message) {
-      const base = ["https:/", "t.me", MON_PSEUDO].join("/");
-      const url = base + "?text=" + encodeURIComponent(message);
-
-      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-        window.Telegram.WebApp.openTelegramLink(url);
-      } else {
-        window.location.href = url;
-      }
-    }
-
-    function commander(produit, selectId) {
-      const choix = document.getElementById(selectId).value;
-      const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + produit + "\n• Format & Tarif : " + choix;
-      ouvrirLienTelegram(texte);
-    }
-
-    function contacterDirect() {
-      document.getElementById("burger-toggle").checked = false;
-      ouvrirLienTelegram("Bonjour Cali4You,\nJe souhaite obtenir un renseignement ou passer une commande.");
-    }
-  </script>
-</body>
-</html>
-
-
-  
+    const COLLECTIONS = {
+      static: {
+        titre: "Static Reserve",
+        produits: [
+          {
+            nom: "Static Royal Gold",
+            badge: "✦ Cuvée Royale",
+            image: "static.jpg",
+            icone: "𓇳",
+            etiquette: "STATIC GOLD",
+            description: "Affinage à froid longue durée, texture fondante et notes profondes d’épices nobles et de bois précieux.",
+            formats: [
+              { poids: "1 g", prix: "10 €" },
+              { poids: "5 g", prix: "35 €" },
+              { poids: "10 g", prix: "60 €" },
+              { poids: "25 g", prix: "140 €" },
+              { poids: "50 g", prix: "250 €" },
+              { poids: "100 g", prix: "450 €" },
+              { poids: "250 g", prix: "1 050 €" },
+              { poids: "500 g", prix: "2 000 €" },
+              { poids: "1 kg", prix: "3 800 €" },
+              { poids: "2 kg", prix: "7 400 €" },
+              { poids: "5 kg", prix: "18 000 €" }
+            ]
+          },
+          {
+            nom: "Static Ambre Noir",
+            badge: "✦ Réserve Privée",
+            image: "static2.jpg",
+            icone: "𓇳",
+            etiquette: "AMBRE NOIR",
+            description: "Tamisage fin haute pureté offrant un profil aromatique intense aux accents de cacao torréfié et de noisette.",
+            formats: [
+              { poids: "1 g", prix: "11 €" },
+              { poids: "5 g", prix: "38 €" },
+              { poids: "10 g", prix: "65 €" },
+              { poids: "25 g", prix: "150 €" },
+              { poids: "50 g", prix: "270 €" },
+              { poids: "100 g", prix: "490 €" },
+              { poids: "250 g", prix: "1 150 €" },
+              { poids: "500 g", prix: "2 150 €" },
+              { poids: "1 kg", prix: "4 000 €" },
+              { poids: "2 kg", prix: "7 800 €" },
+              { poids: "5 kg", prix: "19 000 €" }
+            ]
+          }
+        ]
+      },
+      frozen: {
+        titre: "Frozen Gold",
+        produits: [
+          {
+            nom: "Frozen Sift Platinum",
+            badge: "✦ Édition Glacée",
+            image: "frozen.jpg",
+            icone: "❖",
+            etiquette: "FROZEN PLATINUM",
+            description: "Cryogénisation immédiate après récolte préservant l'intégralité des terpènes frais, fruités et floraux.",
+            formats: [
+              { poids: "1 g", prix: "12 €" },
+              { poids: "5 g", prix: "40 €" },
+              { poids: "10 g", prix: "70 €" },
+              { poids: "25 g", prix: "160 €" },
+              { poids: "50 g", prix: "290 €" },
+              { poids: "100 g", prix: "520 €" },
+              { poids: "250 g", prix: "1 200 €" },
+              { poids: "500 g", prix: "2 250 €" },
+              { poids: "1 kg", prix: "4 200 €" },
+              { poids: "2 kg", prix: "8 100 €" },
+              { poids: "5 kg", prix: "19 500 €" }
+            ]
+          },
+          {
+            nom: "Frozen Ice Terps",
+            badge: "✦ Série Limitée",
+            image: "frozen2.jpg",
+            icone: "❖",
+            etiquette: "ICE TERPS",
+            description: "Extraction à très basse température dévoilant une fraîcheur zestée d’agrumes et de baies sauvages.",
+            formats: [
+              { poids: "1 g", prix: "13 €" },
+              { poids: "5 g", prix: "45 €" },
+              { poids: "10 g", prix: "75 €" },
+              { poids: "25 g", prix: "170 €" },
+              { poids: "50 g", prix: "310 €" },
+              { poids: "100 g", prix: "560 €" },
+              { poids: "250 g", prix: "1 300 €" },
+              { poids: "500 g", prix: "2 400 €" },
+              { poids: "1 kg", prix: "4 500 €" },
+              { poids: "2 kg", prix: "8 600 €" },
+              { poids: "5 kg", prix: "20 500 €" }
+            ]
+          }
+        ]
+      },
