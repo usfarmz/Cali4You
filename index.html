@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cali4You — Maison Botanique </title>
-  <script src="https://telegram.org"></script>
+  <title>Cali4You — Maison Botanique CBD</title>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -36,8 +35,8 @@
       border: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column;
       align-items: center; justify-content: center; margin-bottom: 16px;
     }
-    .vitrine img { width: 100%; height: 100%; object-fit: cover; }
-    .medallion { text-align: center; color: #fbf5b7; }
+    .vitrine img { width: 100%; height: 100%; object-fit: cover; position: absolute; inset: 0; z-index: 2; }
+    .medallion { text-align: center; color: #fbf5b7; z-index: 1; }
     .ring {
       width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #d4af37;
       display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
@@ -45,147 +44,119 @@
     }
     .m-txt { font-family: 'Cinzel Decorative', serif; font-size: 0.72rem; letter-spacing: 3px; }
     .pill {
-      position: absolute; top: 12px; left: 12px; padding: 4px 11px; border-radius: 99px;
+      position: absolute; top: 12px; left: 12px; z-index: 3; padding: 4px 11px; border-radius: 99px;
       font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
       color: #fbf5b7; background: rgba(5,5,7,0.78); border: 1px solid rgba(212,175,55,0.45);
     }
     .cbd-tag {
-      position: absolute; bottom: 12px; right: 12px; padding: 4px 9px; border-radius: 9px;
+      position: absolute; bottom: 12px; right: 12px; z-index: 3; padding: 4px 9px; border-radius: 9px;
       font-size: 0.65rem; font-weight: 600; color: #6ee7b7; background: rgba(6,78,59,0.5); border: 1px solid rgba(16,185,129,0.4);
     }
     h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: #fbf5b7; margin-bottom: 6px; }
-    .desc { font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; font-weight: 300; margin-bottom: 16px; }
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
-    .t-btn {
-      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 14px; padding: 9px 4px; color: #e2e8f0; cursor: pointer; text-align: center;
+    .desc { font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; font-weight: 300; margin-bottom: 14px; }
+    .cta-label { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 2px; color: #d4af37; margin-bottom: 8px; display: block; font-weight: 600; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+    .buy-link {
+      display: block; padding: 11px 8px; border-radius: 14px; text-align: center; text-decoration: none;
+      background: linear-gradient(135deg, rgba(212,175,55,0.22), rgba(170,119,28,0.12));
+      border: 1px solid rgba(251,245,183,0.4); color: #ffffff; font-size: 0.82rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4); transition: transform 0.15s ease;
     }
-    .t-btn b { display: block; font-size: 0.85rem; color: #d4af37; margin-top: 2px; }
-    .t-btn.active { background: rgba(212,175,55,0.22); border-color: #fbf5b7; box-shadow: 0 0 15px rgba(212,175,55,0.25); }
-    .cta {
-      display: block; width: 100%; padding: 14px; border-radius: 15px; text-align: center;
-      background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
-      color: #050507; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.8px;
-      text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 22px rgba(212,175,55,0.3);
+    .buy-link b {
+      display: block; font-size: 0.92rem; margin-top: 2px;
+      background: linear-gradient(90deg, #fcf6ba, #d4af37);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-    footer { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 30px; }
+    .buy-link:active { transform: scale(0.96); background: rgba(212,175,55,0.35); }
+    footer { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 30px; line-height: 1.5; }
   </style>
 </head>
-
   <body>
 
   <header>
     <img src="logo.png" alt="Cali4You" class="banner" onerror="this.style.display='none'">
     <div class="eyebrow">Maison Botanique Privée</div>
     <h1>Cali4You</h1>
-    <p class="sub">L’excellence des extractions et fleurs  d’exception</p>
+    <p class="sub">L’excellence des extractions et fleurs CBD d’exception</p>
   </header>
 
-  <main class="catalog" id="catalog"></main>
+  <main class="catalog">
+
+    <!-- PRODUIT 1 : STATIC CBD -->
+    <article class="card">
+      <div class="vitrine">
+        <span class="pill">✦ Cuvée Royale</span>
+        <span class="cbd-tag">CBD Pur • THC &lt; 0,3%</span>
+        <img src="static.jpg" alt="Static CBD" onerror="this.style.display='none'">
+        <div class="medallion">
+          <div class="ring">𓇳</div>
+          <div class="m-txt">STATIC CBD RESERVE</div>
+        </div>
+      </div>
+      <h2>Static CBD</h2>
+      <p class="desc">Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.</p>
+      <span class="cta-label">Cliquez sur un format pour réserver</span>
+      <div class="grid">
+        <a class="buy-link" href="https://t.me">10 g<b>60 €</b></a>
+        <a class="buy-link" href="https://t.me">50 g<b>250 €</b></a>
+        <a class="buy-link" href="https://t.me">100 g<b>450 €</b></a>
+        <a class="buy-link" href="https://t.me">1 kg<b>3 800 €</b></a>
+      </div>
+    </article>
+
+        <!-- PRODUIT 2 : FROZEN CBD -->
+    <article class="card">
+      <div class="vitrine">
+        <span class="pill">✦ Édition Glacée</span>
+        <span class="cbd-tag">Cryo-CBD • THC &lt; 0,3%</span>
+        <img src="frozen.jpg" alt="Frozen CBD" onerror="this.style.display='none'">
+        <div class="medallion">
+          <div class="ring">❖</div>
+          <div class="m-txt">FROZEN CBD GOLD</div>
+        </div>
+      </div>
+      <h2>Frozen CBD</h2>
+      <p class="desc">Extraction CBD obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.</p>
+      <span class="cta-label">Cliquez sur un format pour réserver</span>
+      <div class="grid">
+        <a class="buy-link" href="https://t.me">10 g<b>70 €</b></a>
+        <a class="buy-link" href="https://t.me">50 g<b>290 €</b></a>
+        <a class="buy-link" href="https://t.me">100 g<b>520 €</b></a>
+        <a class="buy-link" href="https://t.me">1 kg<b>4 200 €</b></a>
+      </div>
+    </article>
+
+    <!-- PRODUIT 3 : CALI CBD -->
+    <article class="card">
+      <div class="vitrine">
+        <span class="pill">✦ Grand Cru Indoor</span>
+        <span class="cbd-tag">Fleur CBD • THC &lt; 0,3%</span>
+        <img src="cali.jpg" alt="Cali CBD" onerror="this.style.display='none'">
+        <div class="medallion">
+          <div class="ring">♛</div>
+          <div class="m-txt">CALI CBD PRESTIGE</div>
+        </div>
+      </div>
+      <h2>Cali CBD</h2>
+      <p class="desc">Fleurs de chanvre CBD denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.</p>
+      <span class="cta-label">Cliquez sur un format pour réserver</span>
+      <div class="grid">
+        <a class="buy-link"  
+          href="https://t.me"">10 g<b>55 €</b></a>
+        <a class="buy-link" href="https://t.me">50 g<b>220 €</b></a>
+        <a class="buy-link" href="https://t.me">100 g<b>400 €</b></a>
+        <a class="buy-link" href="https://t.me">1 kg<b>3 200 €</b></a>
+      </div>
+    </article>
+
+  </main>
 
   <footer>
-    Cali4You • Sélection botanique de chanvre conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
+    Cali4You • Sélection botanique de chanvre CBD conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
   </footer>
 
-  <script>
-    const PSEUDO = "https://t.me/Cali4You69";
-
-    if (window.Telegram && window.Telegram.WebApp) {
-      window.Telegram.WebApp.expand();
-    }
-
-    const PRODUITS = [
-      {
-        nom: "Static ",
-        badge: "✦ Cuvée Royale",
-        img: "static.jpg",
-        icone: "𓇳",
-        label: "STATIC RESERVE",
-        desc: "Résine à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
-        prix: [ ["10 g", 60], ["50 g", 250], ["100 g", 450], ["1 kg", 3800] ]
-      },
-      {
-        nom: "Frozen",
-        badge: "✦ Édition Glacée",
-        img: "frozen.jpg",
-        icone: "❖",
-        label: "FROZEN GOLD",
-        desc: "Extraction obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
-        prix: [ ["10 g", 70], ["50 g", 290], ["100 g", 520], ["1 kg", 4200] ]
-      },
-      {
-        nom: "Cali",
-        badge: "✦ Grand Cru Indoor",
-        img: "cali.jpg",
-        icone: "♛",
-        label: "CALI  PRESTIGE",
-        desc: "Fleurs de chanvre  denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
-        prix: [ ["10 g", 55], ["50 g", 220], ["100 g", 400], ["1 kg", 3200] ]
-      }
-    ];
-
-    function creerLien(produit, qte, tarif) {
-      const msg = "Bonjour Cali4You ⚜️\nJe souhaite réserver :\n• Sélection : " + produit + "\n• Format : " + qte + "\n• Montant : " + tarif + " €";
-      return "https://t.me/" + Pseudo + "?text=" + encodeURIComponent(msg);
-    }
-
-    const box = document.getElementById("catalog");
-
-    PRODUITS.forEach(p => {
-      const card = document.createElement("div");
-      card.className = "card";
-      const p0 = p.prix[0][1].toLocaleString("fr-FR");
-
-      card.innerHTML = `
-        <div class="vitrine">
-          <span class="pill">${p.badge}</span>
-          <span class="cbd-tag"> • THC &lt; 0,3%</span>
-          <img src="${p.img}" alt="${p.nom}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <div class="medallion" style="display:none;">
-            <div class="ring">${p.icone}</div>
-            <div class="m-txt">${p.label}</div>
-          </div>
-        </div>
-        <h2>${p.nom}</h2>
-        <p class="desc">${p.desc}</p>
-        <div class="grid"></div>
-        <a class="cta" href="#">Réserver ${p.prix[0][0]} — ${p0} €</a>
-      `;
-
-      const grid = card.querySelector(".grid");
-      const cta = card.querySelector(".cta");
-
-      function majBouton(qte, tarif) {
-        const lien = creerLien(p.nom, qte, tarif);
-        cta.textContent = "Réserver " + qte + " — " + tarif + " €";
-        cta.href = lien;
-        cta.onclick = function(e) {
-          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-            e.preventDefault();
-            window.Telegram.WebApp.openTelegramLink(lien);
-          }
-        };
-      }
-
-      majBouton(p.prix[0][0], p0);
-
-      p.prix.forEach((tier, i) => {
-        const tarifFormate = tier[1].toLocaleString("fr-FR");
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "t-btn" + (i === 0 ? " active" : "");
-        b.innerHTML = tier[0] + "<b>" + tarifFormate + " €</b>";
-        b.onclick = () => {
-          grid.querySelectorAll(".t-btn").forEach(x => x.classList.remove("active"));
-          b.classList.add("active");
-          majBouton(tier[0], tarifFormate);
-        };
-        grid.appendChild(b);
-      });
-
-      box.appendChild(card);
-    });
-  </script>
 </body>
 </html>
+
+
 
