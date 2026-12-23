@@ -151,7 +151,7 @@
 
     function commander(produit, poids, prix) {
       const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + produit + "\n• Quantité : " + poids + "\n• Tarif : " + prix;
-      const url = "https://t.me" + MON_PSEUDO + "?text=" + encodeURIComponent(texte);
+      const url = "https://t.me/" + MON_PSEUDO + "?text=" + encodeURIComponent(texte);
 
       if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
         window.Telegram.WebApp.openTelegramLink(url);
