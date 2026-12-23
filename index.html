@@ -236,7 +236,7 @@
 
   <script>
     // REMPLACEZ PAR VOTRE PSEUDO TELEGRAM (sans le @)
-    const PSEUDO = "https://t.me/Cali4You69";
+    const PSEUDO = "Cali4You69";
 
     if (window.Telegram && window.Telegram.WebApp) {
       window.Telegram.WebApp.expand();
@@ -247,7 +247,7 @@
       const btn = card.querySelector(".order-btn");
       btn.textContent = "Commander " + qty + " — " + price + " €";
       const text = "Bonjour Cali4You, je souhaite commander : " + product + " (" + qty + " à " + price + " €)";
-      btn.href = "https://t.me" + "Cali4You69" + "?text=" + encodeURIComponent(text);
+      btn.href = "https://t.me/" + "Cali4You69" + "?text=" + encodeURIComponent(text);
     }
 
     function selectTier(btn, qty, price) {
