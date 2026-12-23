@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cali4You — Haute Sélection CBD</title>
+  <title>Cali4You — Maison Botanique CBD</title>
   <script src="https://telegram.org"></script>
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
@@ -40,16 +39,13 @@
       overflow-x: hidden;
     }
 
-    /* En-tête Royal */
     header {
       text-align: center;
       max-width: 460px;
       margin: 0 auto 30px;
-      position: relative;
     }
 
     .banner-frame {
-      position: relative;
       border-radius: 24px;
       padding: 2px;
       background: linear-gradient(135deg, rgba(251,245,183,0.6), rgba(212,175,55,0.15), rgba(139,92,246,0.4));
@@ -79,7 +75,6 @@
       background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      text-shadow: 0 4px 24px rgba(212, 175, 55, 0.25);
       letter-spacing: 2px;
     }
 
@@ -112,7 +107,6 @@
       letter-spacing: 0.5px;
     }
 
-    /* Catalogue */
     .catalog {
       display: flex;
       flex-direction: column;
@@ -121,22 +115,16 @@
       margin: 0 auto;
     }
 
-    /* Carte Vitre Cristalline Haute Couture */
     .luxury-card {
-      position: relative;
       border-radius: 28px;
       padding: 18px;
       background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
       border: 1px solid rgba(251, 245, 183, 0.22);
-      box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.75),
-        inset 0 1px 1px rgba(255, 255, 255, 0.18);
-      transition: transform 0.3s ease;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.18);
     }
 
-    /* Case Image Effet Vitre Transparente & Bords Arrondis */
     .glass-showcase {
       position: relative;
       width: 100%;
@@ -144,28 +132,13 @@
       border-radius: 22px;
       background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.14), rgba(10, 10, 14, 0.65));
       border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow:
-        inset 0 0 25px rgba(255, 255, 255, 0.06),
-        0 10px 25px rgba(0, 0, 0, 0.5);
+      box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.06), 0 10px 25px rgba(0, 0, 0, 0.5);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       margin-bottom: 18px;
-    }
-
-    /* Reflet diagonale sur la vitre */
-    .glass-showcase::after {
-      content: "";
-      position: absolute;
-      top: -50%;
-      left: -60%;
-      width: 80%;
-      height: 200%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
-      transform: rotate(25deg);
-      pointer-events: none;
     }
 
     .glass-showcase img {
@@ -176,7 +149,6 @@
       z-index: 1;
     }
 
-    /* Visuel bijou par défaut si aucune photo n'est encore importée */
     .fallback-emblem {
       display: flex;
       flex-direction: column;
@@ -272,7 +244,6 @@
       margin-bottom: 18px;
     }
 
-    /* Grille de sélection g / kg */
     .tier-label {
       font-size: 0.68rem;
       text-transform: uppercase;
@@ -296,7 +267,7 @@
       padding: 10px 4px;
       color: #e2e8f0;
       cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.25s ease;
       text-align: center;
     }
 
@@ -325,19 +296,15 @@
     .tier-btn.active .qty { color: #ffffff; font-weight: 600; }
     .tier-btn.active .price { color: var(--gold-1); }
 
-    /* Bouton Lingot d'Or Brillant */
     .gold-cta {
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       width: 100%;
       padding: 15px 18px;
       border-radius: 16px;
       border: none;
       background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 45%, #b38728 75%, #fbf5b7 100%);
-      background-size: 200% auto;
       color: #09090b;
       font-weight: 700;
       font-size: 0.9rem;
@@ -345,13 +312,10 @@
       text-transform: uppercase;
       text-decoration: none;
       box-shadow: 0 10px 25px rgba(212, 175, 55, 0.32);
-      transition: all 0.3s ease;
       cursor: pointer;
     }
 
-    .gold-cta:active {
-      transform: scale(0.97);
-    }
+    .gold-cta:active { transform: scale(0.97); }
 
     footer {
       text-align: center;
@@ -373,3 +337,26 @@
     </div>
     <div class="brand-eyebrow">Maison Botanique Privée</div>
     <h1>Cali4You</h1>
+    <div class="divider"><span></span><i>𓇳</i><span></span></div>
+    <p class="subtitle">L’excellence des extractions et fleurs CBD d’exception</p>
+  </header>
+
+  <main class="catalog">
+
+    <article class="luxury-card" data-product="Static CBD">
+      <div class="glass-showcase">
+        <span class="edition-pill">✦ Cuvée Royale</span>
+        <span class="purity-pill">CBD Pur • THC &lt; 0,3%</span>
+        <img src="static.jpg" alt="Static CBD" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="fallback-emblem" style="display:none;">
+          <div class="fallback-ring">𓇳</div>
+          <div class="fallback-label">STATIC CBD RESERVE</div>
+        </div>
+      </div>
+
+      <div class="title-row">
+        <h2 class="product-name">Static CBD</h2>
+        <span class="origin-tag">Tamisage à Sec</span>
+      </div>
+      <p class="sensory-notes">Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.</p>
+
