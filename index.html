@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Cali4You — Maison Botanique CBD</title>
+  <title>Cali4You — Maison Botanique </title>
   <script src="https://telegram.org"></script>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
@@ -78,13 +78,13 @@
     <img src="logo.png" alt="Cali4You" class="banner" onerror="this.style.display='none'">
     <div class="eyebrow">Maison Botanique Privée</div>
     <h1>Cali4You</h1>
-    <p class="sub">L’excellence des extractions et fleurs CBD d’exception</p>
+    <p class="sub">L’excellence des extractions et fleurs  d’exception</p>
   </header>
 
   <main class="catalog" id="catalog"></main>
 
   <footer>
-    Cali4You • Sélection botanique de chanvre CBD conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
+    Cali4You • Sélection botanique de chanvre conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
   </footer>
 
   <script>
@@ -96,30 +96,30 @@
 
     const PRODUITS = [
       {
-        nom: "Static CBD",
+        nom: "Static ",
         badge: "✦ Cuvée Royale",
         img: "static.jpg",
         icone: "𓇳",
-        label: "STATIC CBD RESERVE",
-        desc: "Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
+        label: "STATIC RESERVE",
+        desc: "Résine à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
         prix: [ ["10 g", 60], ["50 g", 250], ["100 g", 450], ["1 kg", 3800] ]
       },
       {
-        nom: "Frozen CBD",
+        nom: "Frozen",
         badge: "✦ Édition Glacée",
         img: "frozen.jpg",
         icone: "❖",
-        label: "FROZEN CBD GOLD",
-        desc: "Extraction CBD obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
+        label: "FROZEN GOLD",
+        desc: "Extraction obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
         prix: [ ["10 g", 70], ["50 g", 290], ["100 g", 520], ["1 kg", 4200] ]
       },
       {
-        nom: "Cali CBD",
+        nom: "Cali",
         badge: "✦ Grand Cru Indoor",
         img: "cali.jpg",
         icone: "♛",
-        label: "CALI CBD PRESTIGE",
-        desc: "Fleurs de chanvre CBD denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
+        label: "CALI  PRESTIGE",
+        desc: "Fleurs de chanvre  denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
         prix: [ ["10 g", 55], ["50 g", 220], ["100 g", 400], ["1 kg", 3200] ]
       }
     ];
@@ -139,7 +139,7 @@
       card.innerHTML = `
         <div class="vitrine">
           <span class="pill">${p.badge}</span>
-          <span class="cbd-tag">CBD • THC &lt; 0,3%</span>
+          <span class="cbd-tag"> • THC &lt; 0,3%</span>
           <img src="${p.img}" alt="${p.nom}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
           <div class="medallion" style="display:none;">
             <div class="ring">${p.icone}</div>
