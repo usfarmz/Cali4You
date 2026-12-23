@@ -5,358 +5,187 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Cali4You — Maison Botanique CBD</title>
   <script src="https://telegram.org"></script>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link rel="preconnect" href="https://gstatic.com" crossorigin>
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
-    :root {
-      --obsidian: #050507;
-      --gold-1: #fbf5b7;
-      --gold-2: #d4af37;
-      --gold-3: #aa771c;
-      --emerald-glow: rgba(16, 185, 129, 0.14);
-      --royal-purple: rgba(124, 58, 237, 0.18);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
-      background-color: var(--obsidian);
-      background-image:
-        radial-gradient(ellipse at 50% -10%, rgba(212, 175, 55, 0.22), transparent 55%),
-        radial-gradient(circle at 10% 35%, var(--royal-purple), transparent 45%),
-        radial-gradient(circle at 90% 70%, var(--emerald-glow), transparent 50%),
-        linear-gradient(180deg, #09090d 0%, #040406 100%);
-      color: #f8fafc;
-      font-family: 'Montserrat', sans-serif;
-      min-height: 100vh;
-      padding: 22px 16px 50px;
-      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 0%, rgba(212,175,55,0.22), transparent 55%),
+                  radial-gradient(circle at 10% 40%, rgba(124,58,237,0.18), transparent 45%),
+                  radial-gradient(circle at 90% 75%, rgba(16,185,129,0.14), transparent 50%), #050507;
+      color: #f8fafc; font-family: 'Montserrat', sans-serif; min-height: 100vh; padding: 20px 16px 45px;
     }
-
-    header {
-      text-align: center;
-      max-width: 460px;
-      margin: 0 auto 30px;
-    }
-
-    .banner-frame {
-      border-radius: 24px;
-      padding: 2px;
-      background: linear-gradient(135deg, rgba(251,245,183,0.6), rgba(212,175,55,0.15), rgba(139,92,246,0.4));
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85), 0 0 30px rgba(212, 175, 55, 0.12);
-      margin-bottom: 18px;
-      overflow: hidden;
-    }
-
-    .banner-frame img {
-      display: block;
-      width: 100%;
-      border-radius: 22px;
-    }
-
-    .brand-eyebrow {
-      font-size: 0.68rem;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--gold-2);
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
+    header { text-align: center; max-width: 450px; margin: 0 auto 28px; }
+    .banner { width: 100%; border-radius: 22px; border: 1px solid rgba(212,175,55,0.4); margin-bottom: 16px; box-shadow: 0 15px 40px rgba(0,0,0,0.8); }
+    .eyebrow { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: #d4af37; font-weight: 600; margin-bottom: 4px; }
     h1 {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 2.1rem;
-      background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 2px;
+      font-family: 'Cinzel Decorative', serif; font-size: 2rem; letter-spacing: 2px;
+      background: linear-gradient(90deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .divider {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 10px auto 8px;
-      width: 220px;
+    .sub { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1.05rem; color: #cbd5e1; margin-top: 6px; }
+    .catalog { display: flex; flex-direction: column; gap: 24px; max-width: 450px; margin: 0 auto; }
+    .card {
+      border-radius: 26px; padding: 18px;
+      background: linear-gradient(145deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(251,245,183,0.24); box-shadow: 0 20px 45px rgba(0,0,0,0.75);
     }
-
-    .divider span {
-      height: 1px;
-      flex: 1;
-      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+    .vitrine {
+      position: relative; width: 100%; height: 200px; border-radius: 20px; overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, rgba(212,175,55,0.16), rgba(10,10,14,0.7));
+      border: 1px solid rgba(255,255,255,0.18); display: flex; flex-direction: column;
+      align-items: center; justify-content: center; margin-bottom: 16px;
     }
-
-    .divider i {
-      font-style: normal;
-      color: var(--gold-1);
-      font-size: 0.85rem;
+    .vitrine img { width: 100%; height: 100%; object-fit: cover; }
+    .medallion { text-align: center; color: #fbf5b7; }
+    .ring {
+      width: 72px; height: 72px; border-radius: 50%; border: 1.5px solid #d4af37;
+      display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
+      margin: 0 auto 8px; box-shadow: 0 0 22px rgba(212,175,55,0.3);
     }
-
-    .subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      color: #cbd5e1;
-      letter-spacing: 0.5px;
+    .m-txt { font-family: 'Cinzel Decorative', serif; font-size: 0.72rem; letter-spacing: 3px; }
+    .pill {
+      position: absolute; top: 12px; left: 12px; padding: 4px 11px; border-radius: 99px;
+      font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+      color: #fbf5b7; background: rgba(5,5,7,0.78); border: 1px solid rgba(212,175,55,0.45);
     }
-
-    .catalog {
-      display: flex;
-      flex-direction: column;
-      gap: 26px;
-      max-width: 460px;
-      margin: 0 auto;
+    .cbd-tag {
+      position: absolute; bottom: 12px; right: 12px; padding: 4px 9px; border-radius: 9px;
+      font-size: 0.65rem; font-weight: 600; color: #6ee7b7; background: rgba(6,78,59,0.5); border: 1px solid rgba(16,185,129,0.4);
     }
-
-    .luxury-card {
-      border-radius: 28px;
-      padding: 18px;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid rgba(251, 245, 183, 0.22);
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.75), inset 0 1px 1px rgba(255, 255, 255, 0.18);
+    h2 { font-family: 'Cormorant Garamond', serif; font-size: 1.65rem; color: #fbf5b7; margin-bottom: 6px; }
+    .desc { font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; font-weight: 300; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 16px; }
+    .t-btn {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px; padding: 9px 4px; color: #e2e8f0; cursor: pointer; text-align: center;
     }
-
-    .glass-showcase {
-      position: relative;
-      width: 100%;
-      height: 210px;
-      border-radius: 22px;
-      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.14), rgba(10, 10, 14, 0.65));
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      box-shadow: inset 0 0 25px rgba(255, 255, 255, 0.06), 0 10px 25px rgba(0, 0, 0, 0.5);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
+    .t-btn b { display: block; font-size: 0.85rem; color: #d4af37; margin-top: 2px; }
+    .t-btn.active { background: rgba(212,175,55,0.22); border-color: #fbf5b7; box-shadow: 0 0 15px rgba(212,175,55,0.25); }
+    .cta {
+      display: block; width: 100%; padding: 14px; border-radius: 15px; text-align: center;
+      background: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7);
+      color: #050507; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.8px;
+      text-transform: uppercase; text-decoration: none; box-shadow: 0 8px 22px rgba(212,175,55,0.3);
     }
-
-    .glass-showcase img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      position: relative;
-      z-index: 1;
-    }
-
-    .fallback-emblem {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-    }
-
-    .fallback-ring {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      border: 1.5px solid var(--gold-2);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.2), transparent 70%);
-      box-shadow: 0 0 25px rgba(212, 175, 55, 0.3);
-      margin-bottom: 10px;
-      color: var(--gold-1);
-    }
-
-    .fallback-label {
-      font-family: 'Cinzel Decorative', serif;
-      font-size: 0.78rem;
-      letter-spacing: 3px;
-      color: var(--gold-1);
-      opacity: 0.85;
-    }
-
-    .edition-pill {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      z-index: 2;
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 0.65rem;
-      font-weight: 700;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--gold-1);
-      background: rgba(5, 5, 7, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      backdrop-filter: blur(10px);
-    }
-
-    .purity-pill {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      z-index: 2;
-      padding: 4px 10px;
-      border-radius: 10px;
-      font-size: 0.65rem;
-      font-weight: 600;
-      color: #6ee7b7;
-      background: rgba(6, 78, 59, 0.45);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      backdrop-filter: blur(8px);
-    }
-
-    .title-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .product-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.65rem;
-      font-weight: 700;
-      color: var(--gold-1);
-      letter-spacing: 0.5px;
-    }
-
-    .origin-tag {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      letter-spacing: 1.5px;
-      color: #a78bfa;
-      font-weight: 600;
-    }
-
-    .sensory-notes {
-      font-size: 0.83rem;
-      line-height: 1.55;
-      color: #cbd5e1;
-      font-weight: 300;
-      margin-bottom: 18px;
-    }
-
-    .tier-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: #94a3b8;
-      margin-bottom: 8px;
-      display: block;
-    }
-
-    .weights-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
-    }
-
-    .tier-btn {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 14px;
-      padding: 10px 4px;
-      color: #e2e8f0;
-      cursor: pointer;
-      transition: all 0.25s ease;
-      text-align: center;
-    }
-
-    .tier-btn .qty {
-      display: block;
-      font-size: 0.78rem;
-      font-weight: 500;
-      color: #cbd5e1;
-    }
-
-    .tier-btn .price {
-      display: block;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-2);
-      margin-top: 3px;
-    }
-
-    .tier-btn.active {
-      background: linear-gradient(145deg, rgba(212, 175, 55, 0.24), rgba(170, 119, 28, 0.12));
-      border-color: var(--gold-1);
-      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
-      transform: translateY(-2px);
-    }
-
-    .tier-btn.active .qty { color: #ffffff; font-weight: 600; }
-    .tier-btn.active .price { color: var(--gold-1); }
-
-    .gold-cta {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      padding: 15px 18px;
-      border-radius: 16px;
-      border: none;
-      background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 45%, #b38728 75%, #fbf5b7 100%);
-      color: #09090b;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-      text-decoration: none;
-      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.32);
-      cursor: pointer;
-    }
-
-    .gold-cta:active { transform: scale(0.97); }
-
-    footer {
-      text-align: center;
-      max-width: 420px;
-      margin: 34px auto 0;
-      padding-top: 18px;
-      border-top: 1px solid rgba(212, 175, 55, 0.15);
-      font-size: 0.7rem;
-      line-height: 1.5;
-      color: #64748b;
-    }
+    footer { text-align: center; font-size: 0.68rem; color: #64748b; margin-top: 30px; }
   </style>
 </head>
-<body>
+
+  <body>
 
   <header>
-    <div class="banner-frame" id="bannerBox">
-      <img src="logo.png" alt="Cali4You" onerror="document.getElementById('bannerBox').style.display='none'">
-    </div>
-    <div class="brand-eyebrow">Maison Botanique Privée</div>
+    <img src="logo.png" alt="Cali4You" class="banner" onerror="this.style.display='none'">
+    <div class="eyebrow">Maison Botanique Privée</div>
     <h1>Cali4You</h1>
-    <div class="divider"><span></span><i>𓇳</i><span></span></div>
-    <p class="subtitle">L’excellence des extractions et fleurs CBD d’exception</p>
+    <p class="sub">L’excellence des extractions et fleurs CBD d’exception</p>
   </header>
 
-  <main class="catalog">
+  <main class="catalog" id="catalog"></main>
 
-    <article class="luxury-card" data-product="Static CBD">
-      <div class="glass-showcase">
-        <span class="edition-pill">✦ Cuvée Royale</span>
-        <span class="purity-pill">CBD Pur • THC &lt; 0,3%</span>
-        <img src="static.jpg" alt="Static CBD" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-        <div class="fallback-emblem" style="display:none;">
-          <div class="fallback-ring">𓇳</div>
-          <div class="fallback-label">STATIC CBD RESERVE</div>
+  <footer>
+    Cali4You • Sélection botanique de chanvre CBD conforme aux normes européennes (THC &lt; 0,3 %). Réservé aux majeurs.
+  </footer>
+
+  <script>
+    const PSEUDO = "Cali4You69";
+
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.expand();
+    }
+
+    const PRODUITS = [
+      {
+        nom: "Static CBD",
+        badge: "✦ Cuvée Royale",
+        img: "static.jpg",
+        icone: "𓇳",
+        label: "STATIC CBD RESERVE",
+        desc: "Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.",
+        prix: [ ["10 g", 60], ["50 g", 250], ["100 g", 450], ["1 kg", 3800] ]
+      },
+      {
+        nom: "Frozen CBD",
+        badge: "✦ Édition Glacée",
+        img: "frozen.jpg",
+        icone: "❖",
+        label: "FROZEN CBD GOLD",
+        desc: "Extraction CBD obtenue par cryogénisation immédiate, préservant la fraîcheur florale et toute la richesse des terpènes naturels.",
+        prix: [ ["10 g", 70], ["50 g", 290], ["100 g", 520], ["1 kg", 4200] ]
+      },
+      {
+        nom: "Cali CBD",
+        badge: "✦ Grand Cru Indoor",
+        img: "cali.jpg",
+        icone: "♛",
+        label: "CALI CBD PRESTIGE",
+        desc: "Fleurs de chanvre CBD denses et manucurées à la main, dévoilant un bouquet gourmand d’agrumes confits et de fruits exotiques.",
+        prix: [ ["10 g", 55], ["50 g", 220], ["100 g", 400], ["1 kg", 3200] ]
+      }
+    ];
+
+    function creerLien(produit, qte, tarif) {
+      const msg = "Bonjour Cali4You ⚜️\nJe souhaite réserver :\n• Sélection : " + produit + "\n• Format : " + qte + "\n• Montant : " + tarif + " €";
+      return "https://t.me" + PSEUDO + "?text=" + encodeURIComponent(msg);
+    }
+
+    const box = document.getElementById("catalog");
+
+    PRODUITS.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "card";
+      const p0 = p.prix[0][1].toLocaleString("fr-FR");
+
+      card.innerHTML = `
+        <div class="vitrine">
+          <span class="pill">${p.badge}</span>
+          <span class="cbd-tag">CBD • THC &lt; 0,3%</span>
+          <img src="${p.img}" alt="${p.nom}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <div class="medallion" style="display:none;">
+            <div class="ring">${p.icone}</div>
+            <div class="m-txt">${p.label}</div>
+          </div>
         </div>
-      </div>
+        <h2>${p.nom}</h2>
+        <p class="desc">${p.desc}</p>
+        <div class="grid"></div>
+        <a class="cta" href="#">Réserver ${p.prix[0][0]} — ${p0} €</a>
+      `;
 
-      <div class="title-row">
-        <h2 class="product-name">Static CBD</h2>
-        <span class="origin-tag">Tamisage à Sec</span>
-      </div>
-      <p class="sensory-notes">Résine CBD à texture ambrée soyeuse, affinée à froid pour révéler des notes épicées, boisées et profondément aromatiques.</p>
+      const grid = card.querySelector(".grid");
+      const cta = card.querySelector(".cta");
+
+      function majBouton(qte, tarif) {
+        const lien = creerLien(p.nom, qte, tarif);
+        cta.textContent = "Réserver " + qte + " — " + tarif + " €";
+        cta.href = lien;
+        cta.onclick = function(e) {
+          if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+            e.preventDefault();
+            window.Telegram.WebApp.openTelegramLink(lien);
+          }
+        };
+      }
+
+      majBouton(p.prix[0][0], p0);
+
+      p.prix.forEach((tier, i) => {
+        const tarifFormate = tier[1].toLocaleString("fr-FR");
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "t-btn" + (i === 0 ? " active" : "");
+        b.innerHTML = tier[0] + "<b>" + tarifFormate + " €</b>";
+        b.onclick = () => {
+          grid.querySelectorAll(".t-btn").forEach(x => x.classList.remove("active"));
+          b.classList.add("active");
+          majBouton(tier[0], tarifFormate);
+        };
+        grid.appendChild(b);
+      });
+
+      box.appendChild(card);
+    });
+  </script>
+</body>
+</html>
 
