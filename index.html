@@ -421,3 +421,210 @@
           }
         ]
       },
+
+            cali: {
+        titre: "Cali Prestige Indoor",
+        produits: [
+          {
+            nom: "Cali Sunset Exotic",
+            badge: "✦ Grand Cru Indoor",
+            image: "cali.jpg",
+            icone: "♛",
+            etiquette: "SUNSET EXOTIC",
+            description: "Fleurs compactes manucurées à la main, bouquet gourmand d’agrumes confits et de fruits tropicaux.",
+            formats: [
+              { poids: "1 g", prix: "9 €" },
+              { poids: "5 g", prix: "32 €" },
+              { poids: "10 g", prix: "55 €" },
+              { poids: "25 g", prix: "125 €" },
+              { poids: "50 g", prix: "220 €" },
+              { poids: "100 g", prix: "400 €" },
+              { poids: "250 g", prix: "920 €" },
+              { poids: "500 g", prix: "1 750 €" },
+              { poids: "1 kg", prix: "3 200 €" },
+              { poids: "2 kg", prix: "6 200 €" },
+              { poids: "5 kg", prix: "15 000 €" }
+            ]
+          },
+          {
+            nom: "Cali Velvet Kush",
+            badge: "✦ Récolte Privée",
+            image: "cali2.jpg",
+            icone: "♛",
+            etiquette: "VELVET KUSH",
+            description: "Culture sous contrôle climatique intégral, têtes résineuses aux notes sucrées, vanillées et boisées.",
+            formats: [
+              { poids: "1 g", prix: "10 €" },
+              { poids: "5 g", prix: "35 €" },
+              { poids: "10 g", prix: "60 €" },
+              { poids: "25 g", prix: "135 €" },
+              { poids: "50 g", prix: "240 €" },
+              { poids: "100 g", prix: "430 €" },
+              { poids: "250 g", prix: "990 €" },
+              { poids: "500 g", prix: "1 850 €" },
+              { poids: "1 kg", prix: "3 400 €" },
+              { poids: "2 kg", prix: "6 600 €" },
+              { poids: "5 kg", prix: "16 000 €" }
+            ]
+          }
+        ]
+      },
+      greenhouse: {
+        titre: "Sélection Greenhouse",
+        produits: [
+          {
+            nom: "Amnesia Soleil",
+            badge: "✦ Culture Sous Serre",
+            image: "greenhouse.jpg",
+            icone: "⸙",
+            etiquette: "GREENHOUSE SELECT",
+            description: "Élevée sous lumière naturelle filtrée, offrant un profil vif citronné et poivré d’une grande fraîcheur.",
+            formats: [
+              { poids: "1 g", prix: "6 €" },
+              { poids: "5 g", prix: "22 €" },
+              { poids: "10 g", prix: "38 €" },
+              { poids: "25 g", prix: "85 €" },
+              { poids: "50 g", prix: "150 €" },
+              { poids: "100 g", prix: "270 €" },
+              { poids: "250 g", prix: "620 €" },
+              { poids: "500 g", prix: "1 150 €" },
+              { poids: "1 kg", prix: "2 100 €" },
+              { poids: "2 kg", prix: "4 000 €" },
+              { poids: "5 kg", prix: "9 500 €" }
+            ]
+          }
+        ]
+      },
+      concentres: {
+        titre: "Concentrés & Cristaux",
+        produits: [
+          {
+            nom: "Crumble & Wax Gold",
+            badge: "✦ Haute Pureté",
+            image: "concentres.jpg",
+            icone: "◈",
+            etiquette: "CONCENTRÉ PUR",
+            description: "Extraction concentrée riche en terpènes naturels, texture friable dorée à l’arôme intense.",
+            formats: [
+              { poids: "1 g", prix: "18 €" },
+              { poids: "5 g", prix: "75 €" },
+              { poids: "10 g", prix: "135 €" },
+              { poids: "25 g", prix: "310 €" },
+              { poids: "50 g", prix: "580 €" },
+              { poids: "100 g", prix: "1 050 €" },
+              { poids: "250 g", prix: "2 400 €" },
+              { poids: "500 g", prix: "4 500 €" },
+              { poids: "1 kg", prix: "8 500 €" }
+            ]
+          }
+        ]
+      },
+      huiles: {
+        titre: "Huiles Botaniques",
+        produits: [
+          {
+            nom: "Élixir Spectre Complet 20%",
+            badge: "✦ Pressage à Froid",
+            image: "huiles.jpg",
+            icone: "💧",
+            etiquette: "ÉLIXIR 20%",
+            description: "Huile support vierge infusée aux extraits botaniques purs, flacon compte-gouttes ambré protecteur.",
+            formats: [
+              { poids: "10 ml (1 flacon)", prix: "35 €" },
+              { poids: "30 ml (3 flacons)", prix: "90 €" },
+              { poids: "100 ml (Lot Pro)", prix: "260 €" },
+              { poids: "500 ml (Vrac Pro)", prix: "1 100 €" },
+              { poids: "1 Litre (Vrac Pro)", prix: "2 000 €" }
+            ]
+          }
+        ]
+      }
+    };
+
+    function ouvrirPage(cle) {
+      document.getElementById("burger-toggle").checked = false;
+
+      document.querySelectorAll(".drawer-link").forEach(function(btn) {
+        btn.classList.remove("active");
+      });
+      const navBtn = document.getElementById("nav-" + cle);
+      if (navBtn) navBtn.classList.add("active");
+
+      const pageHome = document.getElementById("page-home");
+      const pageCol = document.getElementById("page-collection");
+
+      if (cle === "home") {
+        pageCol.classList.remove("active");
+        pageHome.classList.add("active");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+
+      const data = COLLECTIONS[cle];
+      if (!data) return;
+
+      document.getElementById("collection-title").textContent = data.titre;
+      const list = document.getElementById("collection-list");
+      list.innerHTML = "";
+
+      data.produits.forEach(function(prod, idx) {
+        const selectId = "sel-" + cle + "-" + idx;
+        let optionsHtml = "";
+        prod.formats.forEach(function(f) {
+          optionsHtml += '<option value="' + f.poids + ' — ' + f.prix + '">' + f.poids + ' — ' + f.prix + '</option>';
+        });
+
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML =
+          '<div class="vitrine">' +
+            '<span class="pill">' + prod.badge + '</span>' +
+            '<span class="cbd-tag">•THC</span>' +
+            '<img src="' + prod.image + '" alt="' + prod.nom + '" onerror="this.style.display=\'none\'">' +
+            '<div class="medallion">' +
+              '<div class="ring">' + prod.icone + '</div>' +
+              '<div class="m-txt">' + prod.etiquette + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<h2>' + prod.nom + '</h2>' +
+          '<p class="desc">' + prod.description + '</p>' +
+          '<span class="cta-label">Choisissez votre quantité</span>' +
+          '<div class="select-wrap">' +
+            '<select class="qty-select" id="' + selectId + '">' + optionsHtml + '</select>' +
+            '<span class="select-arrow">▼</span>' +
+          '</div>' +
+          '<button type="button" class="buy-btn" onclick="commander(\'' + prod.nom + '\', \'' + selectId + '\')">Réserver sur Telegram</button>';
+
+        list.appendChild(card);
+      });
+
+      pageHome.classList.remove("active");
+      pageCol.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function ouvrirLienTelegram(message) {
+      const base = ["https:/", "t.me", MON_PSEUDO].join("/");
+      const url = base + "?text=" + encodeURIComponent(message);
+
+      if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
+        window.Telegram.WebApp.openTelegramLink(url);
+      } else {
+        window.location.href = url;
+      }
+    }
+
+    function commander(produit, selectId) {
+      const choix = document.getElementById(selectId).value;
+      const texte = "Bonjour Cali4You,\nJe souhaite réserver :\n• Produit : " + produit + "\n• Format & Tarif : " + choix;
+      ouvrirLienTelegram(texte);
+    }
+
+    function contacterDirect() {
+      document.getElementById("burger-toggle").checked = false;
+      ouvrirLienTelegram("Bonjour Cali4You,\nJe souhaite obtenir un renseignement ou passer une commande.");
+    }
+  </script>
+</body>
+</html>
+
